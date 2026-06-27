@@ -135,11 +135,11 @@ Game Engine (Pure Kotlin Logic)
 ## 🎲 Nigerian Whot Rules (Enforced)
 
 ### Deck Composition (54 cards)
-- **Circles**: 1-12 (12 cards)
-- **Triangles**: 1-12 (12 cards)
-- **Crosses**: 1-9 (9 cards)
-- **Squares**: 1-9 (9 cards)
-- **Stars**: 1-7 (7 cards, dual values for scoring)
+- **Circles**: 1-14 except 6,9 (12 cards)
+- **Triangles**: 1-14 except 6,9 (12 cards)
+- **Crosses**: 1-14 except 4,6,8,9,12 (9 cards)
+- **Squares**: 1-14 except 4,6,8,9,12 (9 cards)
+- **Stars**: 1-8 except 6 (7 cards, dual values for scoring)
 - **Whot-20**: (5 cards, universal wild)
 
 ### Gameplay
@@ -170,9 +170,11 @@ Game Engine (Pure Kotlin Logic)
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Android Studio Flamingo or later
+- Android Studio Hedgehog (2023.1.1) or later
 - JDK 17+
-- Kotlin 2.2.10+
+- Kotlin 2.1.0
+- Android SDK 36 (install via SDK Manager → SDK Platforms → Android 16)
+- Gradle 8.x (handled automatically by the wrapper)
 
 ### Build and Run
 
@@ -208,15 +210,34 @@ See `gradle/libs.versions.toml` for all versions:
 
 ---
 
+## 🔧 API Mode
+
+The app ships with **Mock API mode enabled** for local development.
+You will not see "Unable to resolve host" errors — all auth, wallet,
+and game data is simulated locally.
+
+**To switch to the real backend:**
+1. Deploy the backend (see documentation in your backend repo)
+2. In `RepositoryModule.kt`, comment out `MockWhotApiService()`
+   and uncomment `retrofit.create(WhotApiService::class.java)`
+3. Update `BASE_URL` and `SOCKET_URL` in `app/build.gradle.kts` buildTypes:
+   ```gradle
+   buildConfigField("String", "BASE_URL", "\"https://your-real-server.com/\"")
+   buildConfigField("String", "SOCKET_URL", "\"https://your-real-server.com\"")
+   ```
+4. Rebuild the project
+
+For local development with an Android emulator:
+- **Debug build**: Automatically connects to `http://10.0.2.2:3000` (Android emulator's localhost bridge)
+- **Release build**: Connects to `https://your-real-server.com`
+
+---
+
 ## 🔧 Configuration
 
-### Backend API Setup
+### Game Engine Testing
 
-Update `RepositoryModule.kt` with your backend URL:
-
-```kotlin
-.baseUrl("https://your-api-server.com/")
-```
+The game engine is completely framework-independent and can be tested directly without Android dependencies:
 
 ### Game Engine Testing
 

@@ -6,15 +6,15 @@ import kotlin.random.Random
  * Represents the Nigerian Whot deck of 54 cards.
  *
  * Composition:
- * - Circles (1-12): 12 cards
- * - Triangles (1-12): 12 cards
- * - Crosses (1-9): 9 cards
- * - Squares (1-9): 9 cards
- * - Stars (1-7): 7 cards
+ * - Circles (1-14 except 6,9): 12 cards
+ * - Triangles (1-14 except 6,9): 12 cards
+ * - Crosses (1-14 except 4,6,8,9,12): 9 cards
+ * - Squares (1-14 except 4,6,8,9,12): 9 cards
+ * - Stars (1-8 except 6): 7 cards
  * - Whot-20 (20): 5 cards
  */
 class Deck(private val random: Random = Random.Default) {
-    private val cards = mutableListOf<Card>()
+    internal val cards = mutableListOf<Card>()
 
     init {
         createDeck()

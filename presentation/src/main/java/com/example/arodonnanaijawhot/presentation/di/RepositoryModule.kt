@@ -2,6 +2,7 @@ package com.example.arodonnanaijawhot.presentation.di
 
 import android.content.Context
 import androidx.room.Room
+import com.example.arodonnanaijawhot.BuildConfig
 import com.example.arodonnanaijawhot.data.local.WhotDatabase
 import com.example.arodonnanaijawhot.data.remote.WhotApiService
 import com.example.arodonnanaijawhot.data.remote.MockWhotApiService
@@ -25,8 +26,8 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object RepositoryModule {
 
-    private const val BASE_URL = "https://api.whotgame.com/"
-    private const val SOCKET_URL = "https://api.whotgame.com/"
+    private val BASE_URL = BuildConfig.BASE_URL
+    private val SOCKET_URL = BuildConfig.SOCKET_URL
 
     @Singleton
     @Provides
