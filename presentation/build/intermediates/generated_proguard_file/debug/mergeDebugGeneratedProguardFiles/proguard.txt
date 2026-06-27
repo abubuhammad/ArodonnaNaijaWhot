@@ -1,0 +1,10 @@
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.screen.SettingsViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.screen.SettingsViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.AuthViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.AuthViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.GameViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.GameViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.TournamentViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.TournamentViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.WalletViewModel
+-keep,allowobfuscation,allowshrinking class com.example.arodonnanaijawhot.presentation.viewmodel.WalletViewModel
